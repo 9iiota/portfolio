@@ -1,24 +1,17 @@
-# Burak Kiliç — Portfolio
+# burak-kilic.com
 
-A calm, modern, dark portfolio. Geist sans across the board, a single accent color, dense information on a tight grid.
-
-## Run
+My portfolio: one page, built with Next.js and plain CSS.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Then open http://localhost:3000.
 
-## Deploy
+- `app/page.tsx` has all the text and links.
+- `app/globals.css` has all the styling. The colours are at the top.
+- `images/` has the portrait and the project screenshots.
+- `public/` has the CVs, in English and Dutch, as PDF and as the HTML they are printed from.
 
-Push to GitHub and import into Vercel. No env vars required.
-
-## Resume
-
-Drop your PDF at `public/resume.pdf` for the download links to work.
-
-## Stack
-
-Next.js 14, TypeScript, pure CSS. Geist + Geist Mono.
+Hosted on Vercel.
