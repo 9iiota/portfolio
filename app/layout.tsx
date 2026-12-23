@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Anybody, Archivo } from 'next/font/google';
+import { Amiri_Quran, Dela_Gothic_One, Zen_Kaku_Gothic_New } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
-// Anybody for what's printed on the boxes, Archivo for everything you read.
-const print = Anybody({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-print' });
-const text = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-text' });
+const display = Dela_Gothic_One({ weight: '400', subsets: ['latin', 'latin-ext'], variable: '--font-display' });
+const text = Zen_Kaku_Gothic_New({ weight: ['500', '700'], subsets: ['latin', 'latin-ext'], variable: '--font-text' });
+const quran = Amiri_Quran({ weight: '400', subsets: ['arabic'], preload: false, variable: '--font-quran' });
 
 const title = 'Burak Kiliç, software developer in Rotterdam';
 const description =
@@ -21,14 +21,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#08703f',
+  themeColor: '#f7b9cb',
   colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${print.variable} ${text.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable} ${quran.variable}`} suppressHydrationWarning>
       <body>
+        {/* Without JavaScript the dial simply stands still in the page. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {children}
         <Analytics />
       </body>

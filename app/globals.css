@@ -1,13 +1,18 @@
 :root {
-  --wall: #08703f;
-  --floor: #dfe3e2;
-  --ink: #000;
-  --grey: #4d5553;
-  --early: #1a56c4;
-  --late: #a7b1bc;
+  --page: #f7b9cb;
+  --ink: #2a0a12;
+  --peach: #ffe9dc;
+  --red: #dd3620;
+  --red-dark: #cb2a15;
+  --orange: #ff8a3c;
+  --gold: #ffc53d;
+  --navy: #1f2a66;
+  --green: #13433d;
+  --teal: #7fc6c0;
+  --early: #f7b9cb;
+  --late: #5a8d84;
 
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --overhang: 0.5rem; /* how far a lid sticks out on each side */
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
 }
 
 *,
@@ -40,392 +45,320 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
-  background: var(--wall);
+  background: var(--page);
   color: var(--ink);
   font-family: var(--font-text), 'Helvetica Neue', Arial, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  overflow-x: hidden;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 img {
   display: block;
+  width: 100%;
   height: auto;
 }
 
 a {
   color: inherit;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 4px;
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-.wrap {
-  width: 100%;
-  max-width: 78rem;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+h1,
+.turn,
+.dial text,
+.drop button {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
 }
 
-/* Top */
+/* Layout: the story on the left, the dial staying put on the right */
 
-.top {
+header {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: 1.5rem;
-  color: #fff;
+  gap: 0.25rem 2.5rem;
+  padding: 1.5rem var(--gutter) 0;
 }
 
 .name {
   font-weight: 700;
 }
 
-.top nav {
+nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  gap: 0.25rem 1.375rem;
 }
 
-.hero {
+main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(18rem, 38vw, 31rem);
-  gap: 2rem;
-  color: #fff;
+  grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: 110rem;
+  margin-top: -3.375rem;
+  padding-left: var(--gutter);
+  overflow-x: clip;
 }
 
-.intro {
-  padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+.dial {
+  --size: min(94vh, 49vw, 62rem);
+  position: sticky;
+  top: calc(50vh - var(--size) / 2);
+  align-self: start;
+  justify-self: center;
+  width: var(--size);
+  height: var(--size);
 }
 
-.intro h1 {
-  max-width: 7.2em;
-  font-family: var(--font-print), Impact, sans-serif;
-  font-size: clamp(3.25rem, 8.4vw, 7.5rem);
-  font-stretch: 58%;
-  font-weight: 800;
-  line-height: 0.92;
-}
-
-.intro p {
-  max-width: 33rem;
-  margin-top: 1rem;
-  font-size: 1.125rem;
-}
-
-.intro h1 + p {
-  margin-top: 2rem;
-}
-
-/* He stands behind the stack. The photo ends at the shoulder, so its last bit stays hidden. */
-.portrait {
-  align-self: end;
-  width: calc(100% - 1.5rem);
-  margin-bottom: -1.75rem;
-  animation: stand-up 0.9s cubic-bezier(0.2, 1.1, 0.4, 1) 0.15s backwards;
-}
-
-@keyframes stand-up {
-  from {
-    transform: translateY(75%);
-  }
-}
-
-/* Boxes */
-
-.stack {
-  position: relative;
-  z-index: 1;
-  padding-inline: var(--overhang);
-}
-
-.box {
-  position: relative;
-  background: var(--card);
-}
-
-/* Nobody stacks boxes perfectly straight. */
-.stack > .box:nth-child(2) {
-  margin-inline: 0.75rem -0.25rem;
-}
-
-.stack > .box:nth-child(3) {
-  margin-inline: -0.25rem 1rem;
-}
-
-.stack > .box:nth-child(4) {
-  margin-inline: 0.5rem 0.25rem;
-}
-
-.lid {
-  position: relative;
-  z-index: 1;
-  height: 2rem;
-  margin-inline: calc(-1 * var(--overhang));
-  background: var(--lid);
-  box-shadow: 0 0.375rem 0 rgb(0 0 0 / 0.22);
-}
-
-.front {
-  position: relative;
-  container-type: inline-size;
-}
-
-.print {
-  color: var(--print);
-  font-family: var(--font-print), Impact, sans-serif;
-  font-stretch: 58%;
-  font-weight: 800;
-  line-height: 0.95;
-}
-
-.plum {
-  --card: #2c1a2d;
-  --lid: #40283f;
-  --print: #f6b3da;
-  --tissue: #fbe4f2;
-  --fit: 6.75;
-}
-
-.clinic {
-  --card: #f4f6f8;
-  --lid: #1a56c4;
-  --print: #1a56c4;
-  --tissue: #dde8fb;
-  --fit: 6.95;
-}
-
-.mint {
-  --card: #b6f2d6;
-  --lid: #0c5140;
-  --print: #0c5140;
-  --tissue: #fff;
-  --fit: 8.5;
-}
-
-.mint .print {
-  font-stretch: 112%;
-}
-
-.candy {
-  --card: #ee3a6a;
-  --lid: linear-gradient(90deg, #fff 50%, #ee3a6a 50%) 0 0 / 3.5rem 100% round;
-  --print: #fff;
-  --tissue: #ffe0e9;
-  --fit: 8.4;
-}
-
-/* A closed box: the name printed as wide as it fits, and the label where the sizes would be. */
-.stack > .box > .front {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-}
-
-.stack > .box > .front > .print {
-  padding: 1.5rem 0 0.25rem;
-  margin-inline: 5cqw;
-  font-size: calc(88cqw / var(--fit));
-  white-space: nowrap;
-}
-
-.label {
-  margin: 1rem 5cqw 1.5rem;
-  padding: 0.875rem;
-  background: #fff;
-  color: #000;
-}
-
-.label p {
-  font-weight: 600;
-  line-height: 1.3;
-  text-wrap: balance;
-}
-
-.facts {
+.hero,
+section {
   display: flex;
-  margin-top: 0.75rem;
-  border: 1px solid;
-  font-size: 0.9375rem;
-  font-stretch: 80%;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-block: 6rem 4rem;
 }
 
-.facts li {
-  flex: 1 1 auto;
-  padding: 0.3125rem clamp(0.125rem, 1.6cqw, 0.5rem);
+section {
+  scroll-margin-top: 0;
+  padding-block: 14vh;
 }
 
-.facts li + li {
-  border-left: 1px solid;
+.hero p,
+section > p {
+  margin-top: 1.125rem;
 }
 
-@container (max-width: 300px) {
-  .facts {
-    font-size: 0.8125rem;
-    font-stretch: 70%;
-    white-space: nowrap;
-  }
+/* Hero */
+
+h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
 }
 
-.label-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  margin-top: 0.75rem;
-}
-
-.barcode {
-  flex: 0 1 10rem;
-  min-width: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  line-height: 1.2;
-}
-
-.barcode svg {
-  display: block;
+.legend {
   width: 100%;
-  height: 2.25rem;
-  margin-bottom: 0.1875rem;
+  margin-top: 1.5rem;
 }
 
-.label button {
-  padding: 0.5rem 1.25rem;
+.legend a {
+  display: grid;
+  grid-template-columns: 1.125rem 7.25rem 1fr;
+  gap: 0.875rem;
+  align-items: center;
+  padding-block: 0.3125rem;
+  text-decoration: none;
+}
+
+.legend .turn {
+  font-size: 1rem;
+}
+
+.legend .what {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.legend a:hover .what {
+  text-decoration-thickness: 4px;
+}
+
+.dot {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+}
+
+.dot.peach {
+  background: var(--peach);
+}
+
+.dot.orange {
+  background: var(--orange);
+}
+
+.dot.navy {
+  background: linear-gradient(90deg, var(--navy) 50%, var(--gold) 50%);
+}
+
+.dot.green {
+  background: var(--green);
+}
+
+.dot.stripes {
+  background: repeating-linear-gradient(90deg, var(--red) 0 3px, var(--peach) 3px 6px);
+}
+
+.dot.red {
+  background: var(--red);
+}
+
+/* Sections */
+
+h2 .turn,
+h2.turn {
+  display: block;
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+h2 .project {
+  display: block;
+  margin-top: 0.875rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.links a {
+  display: inline-block;
+  margin-right: 1.375rem;
+  font-weight: 700;
+}
+
+section > .facts + .links {
+  margin-top: 0.25rem;
+}
+
+.code {
+  margin-top: 0.875rem;
+  white-space: pre-wrap;
+  font: 0.9375rem/1.5 Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+}
+
+/* The drop */
+
+.drop {
+  width: 100%;
+  margin-top: 1.75rem;
+}
+
+.drop button {
+  width: 100%;
+  padding: 1.5rem 1rem 1.625rem;
   border: 0;
-  border-radius: 0;
-  background: #000;
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 1.75rem;
+  line-height: 1.2;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
 }
 
-/* The whole front opens the box. */
-.label button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
+.drop button.waiting {
+  background: var(--peach);
+  color: var(--ink);
 }
 
-.front:hover .label button {
-  background: var(--wall);
+.drop button.open {
+  background: var(--red);
+  color: #fff;
 }
 
-.label button:focus-visible {
-  outline-color: #000;
-}
-
-/* Inside */
-
-.inside {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows 0.45s cubic-bezier(0.3, 0.9, 0.3, 1),
-    visibility 0.45s;
-}
-
-.box[data-open='true'] > .inside {
-  grid-template-rows: 1fr;
-  visibility: visible;
-}
-
-.clip {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.tissue {
-  display: grid;
-  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
-  gap: 2rem clamp(2rem, 4vw, 3.5rem);
-  margin: 0 1.25rem 1.25rem;
-  padding: 2.5rem clamp(1.25rem, 3vw, 2.25rem) 0;
-  background: var(--tissue);
-}
-
-.about {
-  padding-bottom: 2.5rem;
-}
-
-.about p + p {
+.drop p {
+  min-height: 3.1em;
   margin-top: 0.875rem;
 }
 
-.about a {
-  display: inline-block;
-  margin-right: 1.25rem;
-  font-weight: 600;
+.verse {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 1rem 1.75rem 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--orange);
+  text-align: center;
 }
 
-/* Everything in a box stands on its bottom. */
-.screen,
-.popups,
-.terminal {
-  align-self: end;
+.verse p {
+  display: grid;
+  align-items: center;
+  min-height: 2.6em;
+  font-family: var(--font-quran), 'Traditional Arabic', serif;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  line-height: 2.4;
+}
+
+.verse figcaption {
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .screen {
-  width: 100%;
-  border-radius: 0.5rem 0.5rem 0 0;
+  margin-top: 1.75rem;
+  border-radius: 0.625rem;
 }
 
 .popups {
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 1.25rem;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1.75rem;
 }
 
 .popups img {
-  width: min(300px, 48%);
-  border: 1px solid #ccd3d0;
-  border-bottom: 0;
-  border-radius: 0.5rem 0.5rem 0 0;
+  width: min(280px, calc(50% - 0.5rem));
+  border-radius: 0.625rem;
 }
 
 .terminal {
-  padding: 1.75rem 2rem 1.25rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.5rem 1.75rem 0.5rem;
   overflow-x: auto;
-  background: #000;
-  color: #fff;
-  font: 1.0625rem/1.9 Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+  border-radius: 0.625rem;
+  background: var(--ink);
+  color: var(--peach);
+  font: 1.0625rem/1.85 Consolas, Menlo, 'DejaVu Sans Mono', monospace;
 }
 
 /* Lead-time chart */
 
 .chart {
-  padding-bottom: 2.5rem;
+  width: 100%;
+  margin-top: 1.75rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.75rem;
+  background: var(--green);
+  color: #fff;
 }
 
 .key {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.125rem 1.75rem;
-  margin-bottom: 1.25rem;
+  gap: 0 1.75rem;
+  margin-bottom: 1rem;
 }
 
 .key li::before {
@@ -444,11 +377,10 @@ a:hover {
 .chart svg {
   display: block;
   width: 100%;
-  height: auto;
   overflow: visible;
 }
 
-.chart rect {
+.chart .before {
   fill: var(--early);
 }
 
@@ -457,269 +389,301 @@ a:hover {
 }
 
 .chart line {
-  stroke: var(--ink);
+  stroke: #fff;
 }
 
 .axis {
   position: relative;
   display: flex;
   justify-content: space-between;
-  margin-top: 0.5rem;
-  color: var(--grey);
+  margin-top: 0.375rem;
   font-size: 0.875rem;
 }
 
 .axis span:nth-child(2) {
   position: absolute;
-  color: var(--ink);
+  font-weight: 700;
   transform: translateX(-50%);
 }
 
 .chart figcaption {
-  max-width: 40rem;
-  margin-top: 1rem;
-  color: var(--grey);
+  margin-top: 0.875rem;
   font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-/* Cardboard boxes */
-
-.kraft {
-  --card: #cb9b63;
-  --lid: #b98850;
-  --print: #1d1206;
-}
-
-.small-boxes {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1.05fr;
-  gap: 1.5rem;
-  align-items: end;
-  padding-inline: 0.75rem;
-}
-
-.kraft .front {
-  padding: 1.75rem 1.25rem 1.25rem;
-}
-
-.kraft .print {
-  margin-bottom: 0.75rem;
-  font-size: clamp(2.25rem, 13cqw, 3rem);
-}
-
-.kraft p {
-  line-height: 1.4;
-}
-
-/* Floor */
-
-.floor {
-  margin-top: -3rem;
-  padding-block: clamp(7rem, 12vw, 10rem) clamp(3rem, 7vw, 6rem);
-  background: var(--floor);
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 4rem clamp(2.5rem, 7vw, 6rem);
-}
-
-.floor h2 {
-  font-family: var(--font-print), Impact, sans-serif;
-  font-size: clamp(2.75rem, 5vw, 4.25rem);
-  font-stretch: 58%;
-  font-weight: 800;
-  line-height: 0.95;
-}
+/* History */
 
 .history {
   display: grid;
-  gap: 2rem;
-  margin-top: 2.25rem;
-}
-
-.history li {
-  display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  gap: 0.25rem 1.5rem;
-}
-
-.years {
-  font-family: var(--font-print), Impact, sans-serif;
-  font-size: 1.875rem;
-  font-stretch: 58%;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.history h3,
-dt {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-dl {
-  margin-top: 2.25rem;
-}
-
-dd + dt {
+  gap: 1.625rem;
   margin-top: 1.75rem;
 }
 
-/* The empty box */
-
-.empty {
-  --card: #ffc21a;
-  --lid: #f2b100;
-  --print: #000;
-  margin: clamp(7rem, 17vw, 14rem) var(--overhang) 0;
-  background: none;
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-/* Its lid is lifted off at the right. */
-.empty .lid {
-  transform: rotate(-6deg);
-  transform-origin: left bottom;
-  box-shadow: none;
-}
-
-.empty .hole {
-  position: relative;
-  height: 2.25rem;
-  background: #2b2000;
-  clip-path: polygon(1.5rem 0, calc(100% - 1.5rem) 0, 100% 100%, 0 100%);
-}
-
-.empty .front {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.5rem clamp(2rem, 5vw, 4rem);
-  padding: 2.5rem clamp(1.25rem, 4vw, 3rem) 2.75rem;
-  background: var(--card);
-}
-
-.empty .print {
-  max-width: 5.5em;
-  font-size: clamp(3.25rem, 8vw, 6.5rem);
-  line-height: 0.92;
-}
-
-.offer {
-  align-self: end;
-}
-
-.email {
-  margin-top: 1rem;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+.facts {
   font-weight: 700;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem 1.5rem;
-  margin-top: 1.25rem;
+.history .facts {
+  font-weight: 500;
 }
 
-/* Room for the label next to the name */
-@media (min-width: 900px) {
-  .stack > .box > .front {
-    grid-template-columns: minmax(0, 1fr) 21.5rem;
-    gap: 2rem;
-    padding: 1.625rem 1.25rem 1.25rem 2.25rem;
+.part {
+  margin-top: 3.5rem;
+  font-size: 1.5rem;
+}
+
+dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.email {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+}
+
+/* The dial */
+
+.dial {
+  --zoom: 1;
+}
+
+.disc {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* On its own layer, so the round edge is cut once and nothing dark shines through it. */
+.disc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.zoom {
+  transform: scale(var(--zoom));
+}
+
+/* Points at now, from just outside the dial up to the portrait. */
+.hand {
+  position: absolute;
+  top: 50%;
+  left: -4%;
+  width: calc(4% + 50% * (1 - 0.222 * var(--zoom)));
+  height: 1.125rem;
+  margin-top: -0.5625rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%);
+}
+
+.ground,
+.dial .ink {
+  fill: var(--ink);
+}
+
+.red-a {
+  fill: var(--red);
+}
+
+.red-b {
+  fill: var(--red-dark);
+}
+
+.dial .open {
+  fill: var(--page);
+}
+
+.gold {
+  fill: var(--gold);
+}
+
+.navy {
+  fill: var(--navy);
+}
+
+.dial .orange {
+  fill: var(--orange);
+}
+
+.teal {
+  fill: var(--teal);
+}
+
+.dial .early {
+  fill: var(--early);
+}
+
+.dial .late {
+  fill: var(--late);
+}
+
+.peach-line {
+  stroke: var(--peach);
+}
+
+.green-line {
+  stroke: var(--green);
+}
+
+.navy-line {
+  stroke: var(--navy);
+}
+
+.ink-line {
+  stroke: var(--ink);
+}
+
+.lap {
+  stroke: var(--gold);
+}
+
+.on-red,
+.on-ink,
+.on-green {
+  fill: #fff;
+}
+
+.on-open,
+.on-peach,
+.on-orange {
+  fill: var(--ink);
+}
+
+.on-gold {
+  fill: var(--navy);
+}
+
+.on-navy {
+  fill: var(--gold);
+}
+
+.stop {
+  position: fixed;
+  z-index: 4;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.5rem 1.125rem 0.5625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html:not(.js) .stop {
+  display: none;
+}
+
+@media (min-width: 1700px) {
+  html {
+    font-size: 118.75%;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .stack > .box > .front > .print {
-    margin: 0;
-    padding: 0;
-    font-size: calc((100cqw - 29rem) / var(--fit));
-  }
-
-  .label {
-    margin: 0;
+  .dial {
+    --size: min(88vh, 56vw);
+    justify-self: start;
   }
 }
 
 @media (max-width: 899px) {
-  .tissue,
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
+  /* Keeps focused links clear of the dial. */
+  html {
+    scroll-padding-bottom: 9rem;
   }
 
-  .about {
-    padding-bottom: 0;
+  main {
+    display: block;
+    margin-top: 0;
+    padding-inline: var(--gutter);
   }
 
-  .small-boxes {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-}
-
-@media (max-width: 760px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+  .hero,
+  section {
+    min-height: 0;
+    padding-block: 2rem 0;
   }
 
-  .intro {
-    padding-block: 1.25rem 0.5rem;
+  section {
+    padding-top: 7rem;
   }
 
-  .portrait {
-    width: min(78%, 24rem);
+  .story {
+    position: relative;
+    max-width: 38rem;
     margin-inline: auto;
   }
 
-  .tissue {
-    margin: 0 0.625rem 0.625rem;
-    padding-top: 1.75rem;
+  .dial {
+    --size: 136vw;
+    position: relative;
+    left: 50%;
+    margin: 3rem 0 0 calc(var(--size) / -2);
+  }
+
+  /* See Clockwork.tsx for how it moves. */
+  .js .dial {
+    position: fixed;
+    z-index: 2;
+    top: var(--top, calc(100svh - 120px));
+    margin-top: 0;
+  }
+
+  /* Starts out behind the dial, until that goes down. */
+  .js .hero > p {
+    margin-top: max(24vw, 6rem);
+  }
+
+  h1 {
+    font-size: clamp(1.875rem, 9.6vw, 4rem);
+  }
+
+  h2 .turn,
+  h2.turn {
+    font-size: clamp(2rem, 11vw, 4.25rem);
+  }
+
+  .terminal {
+    padding-inline: 1.125rem;
+    font-size: 0.75rem;
   }
 
   .axis {
     font-size: 0.8125rem;
-    font-stretch: 78%;
   }
 
-  .popups img {
-    width: min(300px, 100%);
+  .js .story {
+    padding-bottom: calc(136vw * 0.89 + 1.5rem);
   }
 
-  .popups img + img {
-    display: none;
+  /* On a phone the hand points down from the top. */
+  .disc svg {
+    transform: rotate(90deg);
   }
 
-  .terminal {
-    margin-inline: -1.25rem;
-    padding-inline: 0.75rem;
-    font-size: 0.75rem;
+  .face {
+    transform: rotate(-90deg);
   }
 
-  .history li,
-  .empty .front {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .history li {
-    gap: 0.5rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .axis {
-    font-size: 0.75rem;
-    font-stretch: 62%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait {
-    animation: none;
-  }
-
-  .inside {
-    transition: none;
+  .hand {
+    transform: rotate(90deg);
+    transform-origin: calc(var(--size) * 0.54) 50%;
   }
 }
