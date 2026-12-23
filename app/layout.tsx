@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Special_Gothic } from 'next/font/google';
+import { Anybody, Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
-const gothic = Special_Gothic({
-  subsets: ['latin', 'latin-ext'],
-  weight: 'variable',
-  variable: '--font-gothic',
-});
+// Anybody for what's printed on the boxes, Archivo for everything you read.
+const print = Anybody({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-print' });
+const text = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-text' });
 
 const title = 'Burak Kiliç, software developer in Rotterdam';
 const description =
@@ -23,13 +21,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#bfe0f5',
+  themeColor: '#08703f',
   colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={gothic.variable}>
+    <html lang="en" className={`${print.variable} ${text.variable}`}>
       <body>
         {children}
         <Analytics />
